@@ -206,6 +206,15 @@ h1, h2, h3, p { margin-top: 0; }
 .field label, .shipping-choice legend { font-size: 10px; font-weight: 700; color: #423a49; margin-bottom: 7px; }
 .field label em, .shipping-choice em { color: #8c4bd6; font-style: normal; }
 .field input, .field select, .field textarea { width: 100%; min-height: 45px; padding: 10px 12px; border: 1px solid #d5cfd9; border-radius: 0; background: #fbfafc; color: #18151d; outline: none; font-size: 11px; transition: border-color .2s, box-shadow .2s; }
+.date-input-wrap { width: 100%; position: relative; }
+.date-input-wrap input[type="date"] { padding-right: 50px; }
+.date-input-wrap input[type="date"]::-webkit-calendar-picker-indicator { opacity: 0; width: 0; height: 0; margin: 0; }
+.date-picker-button { position: absolute; z-index: 1; top: 50%; right: 6px; width: 32px; height: 32px; display: grid; place-items: center; padding: 0; transform: translateY(-50%); border: 0; border-radius: 2px; background: #8c4bd6; color: #fff; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: background .15s, box-shadow .15s, transform .15s; }
+.date-picker-button svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.date-picker-button:hover:not(:disabled) { background: #7133b7; }
+.date-picker-button:focus-visible { outline: 2px solid #54228f; outline-offset: 2px; }
+.date-picker-button:active:not(:disabled) { transform: translateY(-50%) scale(.96); }
+.date-picker-button:disabled { background: #c4a6e5; color: #51356f; cursor: not-allowed; }
 .field textarea { resize: vertical; min-height: 80px; }
 .field input:focus, .field select:focus, .field textarea:focus { border-color: #9653e6; box-shadow: 0 0 0 2px rgba(166,103,255,.15); }
 .field input[aria-invalid="true"], .field select[aria-invalid="true"] { border-color: #b8445e; }

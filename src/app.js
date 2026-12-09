@@ -8,6 +8,8 @@ const modeSelect = $("#duration-mode");
 const presetSelect = $("#duration-preset");
 const startDate = $("#start-date");
 const endDate = $("#end-date");
+const startDatePicker = $("#start-date-picker");
+const endDatePicker = $("#end-date-picker");
 const bundleById = (id) => BUNDLES.find((bundle) => bundle.id === id) ?? BUNDLES[0];
 
 function escapeHTML(value = "") {
@@ -162,6 +164,7 @@ function syncDateMode() {
   $("#preset-field").hidden = !fixed;
   endDate.readOnly = fixed;
   endDate.setAttribute("aria-readonly", fixed ? "true" : "false");
+  endDatePicker.disabled = fixed;
   if (!fixed && startDate.value && endDate.value === dateValue(addDays(parseDate(startDate.value), Number(presetSelect.value)))) endDate.value = "";
   updateSummary();
 }
@@ -171,6 +174,19 @@ function setMinimumDates() {
   const todayValue = dateValue(today);
   startDate.min = todayValue;
   if (modeSelect.value === "custom") endDate.min = startDate.value ? dateValue(addDays(parseDate(startDate.value), 1)) : todayValue;
+}
+
+function openDatePicker(input) {
+  if (typeof input.showPicker === "function") {
+    try {
+      input.showPicker();
+      return;
+    } catch {
+      // Fall back to the native input interaction if the browser blocks showPicker().
+    }
+  }
+  input.focus();
+  input.click();
 }
 
 function initNavigation() {
@@ -190,6 +206,8 @@ function initNavigation() {
 }
 
 function initActions() {
+  startDatePicker.addEventListener("click", () => openDatePicker(startDate));
+  endDatePicker.addEventListener("click", () => openDatePicker(endDate));
   $("#bundle-grid").addEventListener("click", (event) => {
     const button = event.target.closest("[data-action]");
     if (!button) return;
